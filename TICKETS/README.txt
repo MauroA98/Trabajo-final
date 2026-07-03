@@ -1,50 +1,59 @@
-# Sistema de Tickets - Trabajo Integrador
+# Sistema de Tickets de Soporte
 
-## Descripción
+Aplicación de consola en Python para gestionar tickets de soporte técnico: permite dar de alta nuevos tickets, consultarlos por número y persiste la información en un archivo JSON para que no se pierda entre ejecuciones.
 
-Este repositorio contiene la aplicación desarrollada como **Trabajo Integrador** para el curso **TECNO 3F / Programá tu Futuro** de la Municipalidad de Tres de Febrero.
+## Características
 
-La aplicación es un **Sistema de Tickets** desarrollado en Python que permite:
+- **Alta de tickets**: registra nombre, sector, asunto y descripción del problema.
+- **Número de ticket único**: se genera automáticamente un número aleatorio de 4 dígitos (1000–9999), evitando duplicados.
+- **Consulta de tickets**: permite buscar un ticket existente por su número e imprime todos sus datos.
+- **Persistencia en JSON**: los tickets se guardan en `tickets.json`, por lo que se conservan al cerrar y volver a abrir el programa.
+- **Menú interactivo**: navegación simple por consola con confirmación de salida.
+- **Validación de entradas**: controla que el número de ticket ingresado sea válido y que las respuestas de confirmación (s/n) sean correctas.
 
-- Generar nuevos tickets de soporte, registrando nombre, sector, asunto y descripción del problema, asignando automáticamente un número de ticket aleatorio.
-- Consultar tickets previamente generados a partir de su número.
-- Salir del programa con una confirmación previa del usuario.
 
-El objetivo del trabajo es aplicar conceptos fundamentales de programación en Python: estructuras de control, funciones, diccionarios y manejo de entrada/salida por consola.
+# Uso
 
-## Integrantes del Grupo
+1. Ejecutar el script:
+   ```bash
+   python ticket_system.py
+   ```
+2. Elegir una opción del menú:
+   - **1. Alta ticket**: completa los datos solicitados (nombre, sector, asunto, descripción) y se genera un número de ticket.
+   - **2. Leer ticket**: ingresa el número de ticket a consultar y se muestran sus datos.
+   - **3. Salir**: pide confirmación antes de cerrar el programa.
 
-- **Nombre Apellido** - [usuario de GitHub / contacto]
-- **Nombre Apellido** - [usuario de GitHub / contacto]
-- **Nombre Apellido** - [usuario de GitHub / contacto]
+## Estructura de un ticket
 
-> *Completar con los datos reales de los integrantes del equipo.*
+Cada ticket se almacena como un diccionario con la siguiente forma:
 
-## Requisitos y Cómo Ejecutarlo
-
-### Requisitos
-
-- **Python 3.8 o superior** instalado en el sistema.
-- No se requieren librerías externas (solo módulos estándar: `random`, `json`, `os`).
-
-### Pasos para ejecutar
-
-1. Clonar o descargar este repositorio:
-```bash
-   git clone https://github.com/usuario/repositorio.git
+```json
+{
+    "1234": {
+        "nombre": "Juan Pérez",
+        "sector": "Ventas",
+        "asunto": "Problema de impresora",
+        "problema": "La impresora no responde al enviar trabajos de impresión."
+    }
+}
 ```
 
-2. Ingresar a la carpeta del proyecto:
-```bash
-   cd repositorio
-```
+## Archivo de datos
 
-3. Ejecutar el script principal:
-```bash
-   python sistema_tickets.py
-```
-   En algunos sistemas puede ser necesario usar `python3` en lugar de `python`.
+- `tickets.json`: se crea automáticamente en el mismo directorio del script al generar el primer ticket. Contiene todos los tickets registrados y se actualiza cada vez que se da de alta uno nuevo.
 
-## Guía de Uso / Funcionalidades
+## Funciones principales
 
-Al ejecutar el programa, se mostrará un **menú principal** con las siguientes opciones:
+| Función | Descripción |
+|---|---|
+| `cargar_tickets()` | Carga los tickets existentes desde `tickets.json` al iniciar el programa. |
+| `guardar_tickets()` | Guarda el estado actual de los tickets en `tickets.json`. |
+| `alta_ticket()` | Solicita los datos de un nuevo ticket, genera su número y lo guarda. |
+| `leer_ticket()` | Busca y muestra un ticket a partir de su número. |
+| `salir()` | Pide confirmación antes de finalizar el programa. |
+| `menu()` | Controla el flujo principal del programa mediante un menú de opciones. |
+
+## Notas
+
+- El código incluye una versión inicial sin persistencia (solo en memoria) y una versión mejorada que guarda los datos en JSON. Se recomienda quedarse únicamente con la versión persistente para evitar duplicación de lógica.
+- Los números de ticket se generan de forma aleatoria, por lo que no siguen un orden secuencial.
